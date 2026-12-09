@@ -28,6 +28,11 @@ DOB
 
 	yyyy-mm-dd formatted date
 
+customField_[variableName]
+
+	A contact custom field, by its variable name in its own case (customField_activeCampaignId).
+	An empty value clears it. Build these with CustomFieldParams, which checks Yes/No radio values.
+
 //
 */
 func (s *ContactService) ContactUpdate(contactID int, parms map[string]string) (Contact, *Response, error) {

@@ -62,6 +62,35 @@ production):
   `UNASSIGNEDAMOUNT` a decimal string. Before these were typed correctly a
   payment that succeeded returned a decode error.
 
+## Contact custom fields
+
+Every `CUSTOMFIELD_*` key in a contact response is kept in `Contact.CustomFields`, including fields
+added in aXcelerate after this library was released. Look them up by variable name in any case:
+
+```go
+c, _, err := client.Contact.GetContact(id)
+acID, ok := c.ActiveCampaignID()                // "activeCampaignId"
+consent := c.MarketingConsent()                 // ConsentYes, ConsentNo or ConsentUnknown
+equip := c.CustomFields.Strings("hasEquipment") // multi-select
+v, ok := c.CustomFields.String("anyNewField")
+```
+
+`ConsentUnknown` means blank or not Yes/No. The library doesn't say what that means for marketing; consumers apply their own policy.
+
+Writing uses `customField_<variableName>` with the variable name's own case. `CustomFieldParams` builds these:
+
+```go
+p := axcelerate.CustomFieldParams{}
+p.SetActiveCampaignID("12345")
+if err := p.SetMarketingConsent(axcelerate.ConsentYes); err != nil { ... } // Yes or No only
+p.Clear("qrCode")                                                          // empty clears to null
+_, _, err = client.Contact.ContactUpdate(id, p.Apply(nil))
+```
+
+Rules the API docs leave out (checked 2026-12-09):
+- aXcelerate stores any text in a radio field, so validate values before writing (`SetMarketingConsent` does).
+- `/contacts/search` filtered by a custom field times out, so keep your own ID mapping rather than searching by `activeCampaignId`.
+
 ## Contributing
 
 I would like to cover the entire aXcelerate RESTFul Service API and contributions are of course always welcome. See CONTRIBUTING.md for details.

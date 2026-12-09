@@ -14,114 +14,123 @@ type ContactService struct {
 
 // Contact object with the full contact information
 type Contact struct {
-	Address1                            string        `json:"ADDRESS1"`
-	Address2                            *string       `json:"ADDRESS2"`
-	AgentContactID                      *int          `json:"AGENTCONTACTID"`
-	AnzscoCode                          *string       `json:"ANZSCOCODE"`
-	AnzsicCode                          *string       `json:"ANZSICCODE"`
-	AtSchoolFlag                        *bool         `json:"ATSCHOOLFLAG"`
-	AtSchoolName                        *string       `json:"ATSCHOOLNAME"`
-	BuildingName                        *string       `json:"BUILDINGNAME"`
-	CategoryIDs                         []interface{} `json:"CATEGORYIDS"`
-	CitizenStatusID                     *int          `json:"CITIZENSTATUSID"`
-	CitizenStatusName                   *string       `json:"CITIZENSTATUSNAME"`
-	City                                string        `json:"CITY"`
-	CityOfBirth                         *string       `json:"CITYOFBIRTH"`
-	CoachContactID                      *int64        `json:"COACHCONTACTID"`
-	Comment                             *string       `json:"COMMENT"`
-	ContactActive                       bool          `json:"CONTACTACTIVE"`
-	ContactEntryDate                    time.Time     `json:"CONTACTENTRYDATE" time_format:"axc_date_hours"`
-	ContactID                           int           `json:"CONTACTID"`
-	ContactRoleID                       *int          `json:"CONTACTROLEID"`
-	Country                             string        `json:"COUNTRY"`
-	CountryID                           int           `json:"COUNTRYID"`
-	CountryOfBirthID                    *int          `json:"COUNTRYOFBIRTHID"`
-	CountryOfBirthName                  *string       `json:"COUNTRYOFBIRTHNAME"`
-	CountryOfCitizenID                  *int          `json:"COUNTRYOFCITIZENID"`
-	CountryOfCitizenName                *string       `json:"COUNTRYOFCITIZENNAME"`
-	CurrentSchoolLevel                  *interface{}  `json:"CURRENTSCHOOLLEVEL"`
-	CustomFieldConcernsAboutTheCourse   *string       `json:"CUSTOMFIELD_CONCERNSABOUTTHECOURSE"`
-	CustomFieldQRCode                   *string       `json:"CUSTOMFIELD_QRCODE"`
-	CustomFieldThirdPartyDec            *string       `json:"CUSTOMFIELD_THIRDPARTYDEC"`
-	CustomFieldThirdPartyEmployerEmail2 *string       `json:"CUSTOMFIELD_THIRDPARTYEMPLOYEREMAIL2"`
-	CustomFieldThirdPartyEmployerName   *string       `json:"CUSTOMFIELD_THIRDPARTYEMPLOYERNAME"`
-	DisabilityFlag                      *bool         `json:"DISABILITYFLAG"`
-	DisabilityTypeIDs                   []interface{} `json:"DISABILITYTYPEIDS"`
-	DisabilityTypeNames                 []interface{} `json:"DISABILITYTYPENAMES"`
-	Division                            *string       `json:"DIVISION"`
-	DOB                                 *time.Time    `json:"DOB" time_format:"axc_date"`
-	DomainIDs                           []interface{} `json:"DOMAINIDS"`
-	EmailAddress                        string        `json:"EMAILADDRESS"`
-	EmailAddressAlternative             *string       `json:"EMAILADDRESSALTERNATIVE"`
-	EmergencyContact                    *string       `json:"EMERGENCYCONTACT"`
-	EmergencyContactPhone               *string       `json:"EMERGENCYCONTACTPHONE"`
-	EmergencyContactRelation            *string       `json:"EMERGENCYCONTACTRELATION"`
-	EmployerContactID                   *int          `json:"EMPLOYERCONTACTID"`
-	EnglishAssistanceFlag               *bool         `json:"ENGLISHASSISTANCEFLAG"`
-	EnglishProficiencyID                *int          `json:"ENGLISHPROFICIENCYID"`
-	Fax                                 *string       `json:"FAX"`
-	GivenName                           string        `json:"GIVENNAME"`
-	HighestSchoolLevelID                *int          `json:"HIGHESTSCHOOLLEVELID"`
-	HighestSchoolLevelYear              *string       `json:"HIGHESTSCHOOLLEVELYEAR"`
-	HistoricClientID                    *string       `json:"HISTORICCLIENTID"`
-	Ielts                               *string       `json:"IELTS"`
-	IndigenousStatusID                  *int          `json:"INDIGENOUSSTATUSID"`
-	IndigenousStatusName                *string       `json:"INDIGENOUSSTATUSNAME"`
-	LabourForceID                       *int          `json:"LABOURFORCEID"`
-	LabourForceName                     *string       `json:"LABOURFORCENAME"`
-	LastUpdated                         time.Time     `json:"LASTUPDATED" time_format:"axc_date_hours"`
-	LUI                                 *string       `json:"LUI"`
-	MainLanguageID                      *int          `json:"MAINLANGUAGEID"`
-	MainLanguageName                    *string       `json:"MAINLANGUAGENAME"`
-	MiddleName                          *string       `json:"MIDDLENAME"`
-	MobilePhone                         *string       `json:"MOBILEPHONE"`
-	OptionalID                          *string       `json:"OPTIONALID"`
-	Organisation                        string        `json:"ORGANISATION"`
-	OrgID                               int           `json:"ORGID"`
-	OtherPhone                          *string       `json:"OTHERPHONE"`
-	PayerContactID                      *int64        `json:"PAYERCONTACTID"`
-	Phone                               *string       `json:"PHONE"`
-	Photo                               *string       `json:"PHOTO"`
-	POBox                               *string       `json:"POBOX"`
-	Position                            *string       `json:"POSITION"`
-	Postcode                            string        `json:"POSTCODE"`
-	PreferredName                       *string       `json:"PREFERREDNAME"`
-	PriorEducationIDs                   []interface{} `json:"PRIOREDUCATIONIDS"`
-	PriorEducationNames                 []interface{} `json:"PRIOREDUCATIONNAMES"`
-	PriorEducationStatus                *bool         `json:"PRIOREDUCATIONSTATUS"`
-	SACEStudentID                       *string       `json:"SACESTUDENTID"`
-	SAddress1                           *string       `json:"SADDRESS1"`
-	SAddress2                           *string       `json:"SADDRESS2"`
-	SBuildingName                       *string       `json:"SBUILDINGNAME"`
-	SCity                               *string       `json:"SCITY"`
-	SCountry                            *string       `json:"SCOUNTRY"`
-	SCountryID                          *int          `json:"SCOUNTRYID"`
-	Section                             *string       `json:"SECTION"`
-	Sex                                 *string       `json:"SEX"`
-	Source                              *string       `json:"SOURCE"`
-	SourceCodeID                        *int          `json:"SOURCECODEID"`
-	SPOBox                              *string       `json:"SPOBOX"`
-	SPostcode                           *string       `json:"SPOSTCODE"`
-	SState                              *string       `json:"SSTATE"`
-	SStreetName                         *string       `json:"SSTREETNAME"`
-	SStreetNo                           *string       `json:"SSTREETNO"`
-	State                               string        `json:"STATE"`
-	StreetName                          *string       `json:"STREETNAME"`
-	StreetNo                            *string       `json:"STREETNO"`
-	SUnitNo                             *string       `json:"SUNITNO"`
-	SupervisorContactID                 interface{}   `json:"SUPERVISORCONTACTID"`
-	Surname                             string        `json:"SURNAME"`
-	SurveyContactStatusCode             interface{}   `json:"SURVEYCONTACTSTATUSCODE"`
-	TFNRecorded                         bool          `json:"TFN_RECORDED"`
-	Title                               string        `json:"TITLE"`
-	UnitNo                              string        `json:"UNITNO"`
-	USI                                 string        `json:"USI"`
-	USIExemption                        bool          `json:"USI_EXEMPTION"`
-	USIVerified                         bool          `json:"USI_VERIFIED"`
-	VSN                                 interface{}   `json:"VSN"`
-	Website                             interface{}   `json:"WEBSITE"`
-	WorkPhone                           string        `json:"WORKPHONE"`
-	WorkReadyParticipantNumber          interface{}   `json:"WORKREADYPARTICIPANTNUMBER"`
+	Address1             string        `json:"ADDRESS1"`
+	Address2             *string       `json:"ADDRESS2"`
+	AgentContactID       *int          `json:"AGENTCONTACTID"`
+	AnzscoCode           *string       `json:"ANZSCOCODE"`
+	AnzsicCode           *string       `json:"ANZSICCODE"`
+	AtSchoolFlag         *bool         `json:"ATSCHOOLFLAG"`
+	AtSchoolName         *string       `json:"ATSCHOOLNAME"`
+	BuildingName         *string       `json:"BUILDINGNAME"`
+	CategoryIDs          []interface{} `json:"CATEGORYIDS"`
+	CitizenStatusID      *int          `json:"CITIZENSTATUSID"`
+	CitizenStatusName    *string       `json:"CITIZENSTATUSNAME"`
+	City                 string        `json:"CITY"`
+	CityOfBirth          *string       `json:"CITYOFBIRTH"`
+	CoachContactID       *int64        `json:"COACHCONTACTID"`
+	Comment              *string       `json:"COMMENT"`
+	ContactActive        bool          `json:"CONTACTACTIVE"`
+	ContactEntryDate     time.Time     `json:"CONTACTENTRYDATE" time_format:"axc_date_hours"`
+	ContactID            int           `json:"CONTACTID"`
+	ContactRoleID        *int          `json:"CONTACTROLEID"`
+	Country              string        `json:"COUNTRY"`
+	CountryID            int           `json:"COUNTRYID"`
+	CountryOfBirthID     *int          `json:"COUNTRYOFBIRTHID"`
+	CountryOfBirthName   *string       `json:"COUNTRYOFBIRTHNAME"`
+	CountryOfCitizenID   *int          `json:"COUNTRYOFCITIZENID"`
+	CountryOfCitizenName *string       `json:"COUNTRYOFCITIZENNAME"`
+	CurrentSchoolLevel   *interface{}  `json:"CURRENTSCHOOLLEVEL"`
+	// Deprecated: use CustomFields.String("concernsaboutthecourse").
+	CustomFieldConcernsAboutTheCourse *string `json:"CUSTOMFIELD_CONCERNSABOUTTHECOURSE"`
+	// Deprecated: use CustomFields.String("qrcode").
+	CustomFieldQRCode *string `json:"CUSTOMFIELD_QRCODE"`
+	// Deprecated: use CustomFields.String("thirdpartydec").
+	CustomFieldThirdPartyDec *string `json:"CUSTOMFIELD_THIRDPARTYDEC"`
+	// Deprecated: use CustomFields.String("thirdpartyemployeremail2").
+	CustomFieldThirdPartyEmployerEmail2 *string `json:"CUSTOMFIELD_THIRDPARTYEMPLOYEREMAIL2"`
+	// Deprecated: use CustomFields.String("thirdpartyemployername").
+	CustomFieldThirdPartyEmployerName *string       `json:"CUSTOMFIELD_THIRDPARTYEMPLOYERNAME"`
+	DisabilityFlag                    *bool         `json:"DISABILITYFLAG"`
+	DisabilityTypeIDs                 []interface{} `json:"DISABILITYTYPEIDS"`
+	DisabilityTypeNames               []interface{} `json:"DISABILITYTYPENAMES"`
+	Division                          *string       `json:"DIVISION"`
+	DOB                               *time.Time    `json:"DOB" time_format:"axc_date"`
+	DomainIDs                         []interface{} `json:"DOMAINIDS"`
+	EmailAddress                      string        `json:"EMAILADDRESS"`
+	EmailAddressAlternative           *string       `json:"EMAILADDRESSALTERNATIVE"`
+	EmergencyContact                  *string       `json:"EMERGENCYCONTACT"`
+	EmergencyContactPhone             *string       `json:"EMERGENCYCONTACTPHONE"`
+	EmergencyContactRelation          *string       `json:"EMERGENCYCONTACTRELATION"`
+	EmployerContactID                 *int          `json:"EMPLOYERCONTACTID"`
+	EnglishAssistanceFlag             *bool         `json:"ENGLISHASSISTANCEFLAG"`
+	EnglishProficiencyID              *int          `json:"ENGLISHPROFICIENCYID"`
+	Fax                               *string       `json:"FAX"`
+	GivenName                         string        `json:"GIVENNAME"`
+	HighestSchoolLevelID              *int          `json:"HIGHESTSCHOOLLEVELID"`
+	HighestSchoolLevelYear            *string       `json:"HIGHESTSCHOOLLEVELYEAR"`
+	HistoricClientID                  *string       `json:"HISTORICCLIENTID"`
+	Ielts                             *string       `json:"IELTS"`
+	IndigenousStatusID                *int          `json:"INDIGENOUSSTATUSID"`
+	IndigenousStatusName              *string       `json:"INDIGENOUSSTATUSNAME"`
+	LabourForceID                     *int          `json:"LABOURFORCEID"`
+	LabourForceName                   *string       `json:"LABOURFORCENAME"`
+	LastUpdated                       time.Time     `json:"LASTUPDATED" time_format:"axc_date_hours"`
+	LUI                               *string       `json:"LUI"`
+	MainLanguageID                    *int          `json:"MAINLANGUAGEID"`
+	MainLanguageName                  *string       `json:"MAINLANGUAGENAME"`
+	MiddleName                        *string       `json:"MIDDLENAME"`
+	MobilePhone                       *string       `json:"MOBILEPHONE"`
+	OptionalID                        *string       `json:"OPTIONALID"`
+	Organisation                      string        `json:"ORGANISATION"`
+	OrgID                             int           `json:"ORGID"`
+	OtherPhone                        *string       `json:"OTHERPHONE"`
+	PayerContactID                    *int64        `json:"PAYERCONTACTID"`
+	Phone                             *string       `json:"PHONE"`
+	Photo                             *string       `json:"PHOTO"`
+	POBox                             *string       `json:"POBOX"`
+	Position                          *string       `json:"POSITION"`
+	Postcode                          string        `json:"POSTCODE"`
+	PreferredName                     *string       `json:"PREFERREDNAME"`
+	PriorEducationIDs                 []interface{} `json:"PRIOREDUCATIONIDS"`
+	PriorEducationNames               []interface{} `json:"PRIOREDUCATIONNAMES"`
+	PriorEducationStatus              *bool         `json:"PRIOREDUCATIONSTATUS"`
+	SACEStudentID                     *string       `json:"SACESTUDENTID"`
+	SAddress1                         *string       `json:"SADDRESS1"`
+	SAddress2                         *string       `json:"SADDRESS2"`
+	SBuildingName                     *string       `json:"SBUILDINGNAME"`
+	SCity                             *string       `json:"SCITY"`
+	SCountry                          *string       `json:"SCOUNTRY"`
+	SCountryID                        *int          `json:"SCOUNTRYID"`
+	Section                           *string       `json:"SECTION"`
+	Sex                               *string       `json:"SEX"`
+	Source                            *string       `json:"SOURCE"`
+	SourceCodeID                      *int          `json:"SOURCECODEID"`
+	SPOBox                            *string       `json:"SPOBOX"`
+	SPostcode                         *string       `json:"SPOSTCODE"`
+	SState                            *string       `json:"SSTATE"`
+	SStreetName                       *string       `json:"SSTREETNAME"`
+	SStreetNo                         *string       `json:"SSTREETNO"`
+	State                             string        `json:"STATE"`
+	StreetName                        *string       `json:"STREETNAME"`
+	StreetNo                          *string       `json:"STREETNO"`
+	SUnitNo                           *string       `json:"SUNITNO"`
+	SupervisorContactID               interface{}   `json:"SUPERVISORCONTACTID"`
+	Surname                           string        `json:"SURNAME"`
+	SurveyContactStatusCode           interface{}   `json:"SURVEYCONTACTSTATUSCODE"`
+	TFNRecorded                       bool          `json:"TFN_RECORDED"`
+	Title                             string        `json:"TITLE"`
+	UnitNo                            string        `json:"UNITNO"`
+	USI                               string        `json:"USI"`
+	USIExemption                      bool          `json:"USI_EXEMPTION"`
+	USIVerified                       bool          `json:"USI_VERIFIED"`
+	VSN                               interface{}   `json:"VSN"`
+	Website                           interface{}   `json:"WEBSITE"`
+	WorkPhone                         string        `json:"WORKPHONE"`
+	WorkReadyParticipantNumber        interface{}   `json:"WORKREADYPARTICIPANTNUMBER"`
+
+	// CustomFields holds every CUSTOMFIELD_* key of the response, looked up by
+	// variable name in any case. See ActiveCampaignID and MarketingConsent.
+	CustomFields CustomFields `json:"-"`
 }
 
 type ContactEnrolment struct {
@@ -286,6 +295,7 @@ city                        string      false                   Postal suburb, l
 state                       string      false                   Postal state/territory (NSW, VIC, QLD, SA, WA, TAS, NT, ACT, OTH, OVS).
 postcode                    string      false                   Postal postcode.
 country                     string      false                   Postal country.
+customField_[variableName]  string      false                   Custom field by variable name, case kept; build with CustomFieldParams.
 
 Returns:
 --------------------------------------------
